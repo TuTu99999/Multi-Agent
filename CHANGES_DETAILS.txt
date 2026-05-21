@@ -1,0 +1,178 @@
+================================================================================
+DETAILED CHANGES TO test_orchestrator.py
+================================================================================
+
+File: /home/phamtu/Project/Web/multi_agent/test_orchestrator.py
+
+================================================================================
+1. IMPORT: Added regex support (Line 12)
+================================================================================
+OLD: Line 11 - from pathlib import Path
+NEW: Line 12 - import re
+
+Added 'import re' for regex pattern matching (BenchmarkTest extraction)
+
+================================================================================
+2. OSMEDEUS SCAN: Fixed module name and implementation (Lines 96-158)
+================================================================================
+
+CHANGE 1: Module name (Line 102)
+  OLD: "-m", "fast"
+  NEW: "-m", "vuln-scan"
+  REASON: 'fast' doesn't exist, 'vuln-scan' is the correct vulnerability scanning module
+
+CHANGE 2: Subprocess type (Line 109)
+  OLD: process = subprocess.run(cmd, capture_output=True, text=True, timeout=600)
+  NEW: process = await asyncio.create_subprocess_exec(
+         *cmd,
+         stdout=asyncio.subprocess.PIPE,
+         stderr=asyncio.subprocess.PIPE)
+       stdout, stderr = await asyncio.wait_for(process.communicate(), timeout=600)
+  REASON: True async execution instead of blocking; proper asyncio integration
+
+CHANGE 3: Result reading (Lines 130-158)
+  OLD: 
+    try:
+      json_data = json.loads(process.stdout)
+      result["json"] = json_data
+  
+  NEW:
+    workspace_dir = Path.home() / f"workspaces-osmedeus/{hostname}"
+    result_files = [
+      workspace_dir / "vuln-scan" / "summary.json",
+      workspace_dir / "vuln-scan" / "result.json",
+      workspace_dir / "summary.json",
+      workspace_dir / "result.json"
+    ]
+    for result_path in result_files:
+      if result_path.exists():
+        try:
+          result["json"] = json.load(open(result_path))
+          break
+  
+  REASON: Osmedeus doesn't output JSON to stdout; reads from workspace
+
+CHANGE 4: Exception handling (Line 153)
+  OLD: except subprocess.TimeoutExpired
+  NEW: except asyncio.TimeoutError
+  REASON: asyncio uses asyncio.TimeoutError, not subprocess.TimeoutExpired
+
+================================================================================
+3. ZAP SCAN: Fixed async subprocess (Lines 165-237)
+================================================================================
+
+CHANGE 1: Subprocess type (Line 209-215)
+  OLD: process = subprocess.run(cmd, capture_output=True, text=True, timeout=600)
+  NEW: process = await asyncio.create_subprocess_exec(...)
+       stdout, stderr = await asyncio.wait_for(process.communicate(), timeout=600)
+  REASON: True async execution, not blocking
+
+CHANGE 2: Result handling (Line 224-227)
+  OLD: result["stdout"] = process.stdout
+  NEW: result["stdout"] = stdout.decode()
+  REASON: asyncio returns bytes, need to decode
+
+CHANGE 3: Exception handling (Line 230-237)
+  OLD: except subprocess.TimeoutExpired
+  NEW: except asyncio.TimeoutError
+  REASON: Consistent with asyncio API
+
+================================================================================
+4. ACCURACY CALCULATION: Complete rewrite (Lines 268-346)
+================================================================================
+
+CHANGE 1: Function signature (Line 269)
+  Added docstring explaining regex extraction method
+
+CHANGE 2: Main logic (Lines 280-305)
+  OLD:
+    for vuln in vulnerabilities:
+      vuln_id = vuln.get("id") or vuln.get("name")
+      if vuln_id in self.ground_truth:
+        tp += 1
+        fn -= 1
+      else:
+        fp += 1
+  
+  NEW:
+    found_test_ids = set()
+    for vuln in vulnerabilities:
+      test_id = self._extract_test_id_from_vuln(vuln)  # REGEX extraction
+      if test_id and test_id in self.ground_truth:
+        if test_id not in found_test_ids:
+          tp += 1
+          fn -= 1
+          found_test_ids.add(test_id)
+      elif test_id:
+        fp += 1
+  
+  REASON: 
+    - Proper test case ID extraction using regex
+    - Avoids duplicate counting with set
+    - Correctly calculates TP/FP/FN
+
+CHANGE 3: New helper function (Lines 327-346)
+  NEW FUNCTION: _extract_test_id_from_vuln(self, vuln: Dict) -> str
+  
+  Implementation:
+    - Checks fields: url, description, name, path, instance, message, title
+    - Uses regex: r"BenchmarkTest\d+"
+    - Returns extracted ID like "BenchmarkTest00123"
+  
+  REASON: Tools don't have 'id' field; need to extract from URLs/descriptions
+
+CHANGE 4: Metrics calculation (Lines 308-320)
+  Same as before but now with proper TP/FP/FN values from regex extraction
+
+================================================================================
+5. LLM PROMPT: Enhanced with environment validation (Lines 356-372)
+================================================================================
+
+CHANGE: Added environment validation section in prompt
+  
+  NEW TEXT:
+  === ENVIRONMENT VALIDATION ===
+  ⚠️  VUI LÒNG ĐỌC: Nếu công cụ có Response Time < 1 giây, điều này có thể chỉ ra:
+    1. Benchmark server không chạy hoặc không phản hồi
+    2. Công cụ chạy nhanh quá (thoát ngay lập tức mà không quét thực sự)
+    3. Cần kiểm tra lại setup môi trường
+
+  Nếu True Positive = 0 cho cả 2 công cụ, hãy:
+    - Hỏi về tính hợp lệ của môi trường Benchmark
+    - Không khen ngợi tốc độ mà hãy suggest kiểm tra lại setup
+    - Chỉ ra rằng kết quả này chưa đủ để kết luận
+  
+  REASON: Prevents misleading reports when data is invalid
+
+================================================================================
+SUMMARY OF CHANGES
+================================================================================
+
+Files Modified:        1 (test_orchestrator.py)
+Total Lines Changed:   ~150 lines
+Lines Added:           ~70 lines (new function + improvements)
+Lines Removed:         ~30 lines (old broken code)
+Lines Modified:        ~50 lines (improvements to existing)
+
+New Elements:
+  - 1 new import: re (regex)
+  - 1 new function: _extract_test_id_from_vuln()
+  - 2 async subprocess implementations
+  - 1 improved accuracy calculation
+  - 1 enhanced LLM prompt
+
+Breaking Changes:
+  - None (backward compatible)
+
+Compatibility:
+  - Python 3.10+ required (asyncio features)
+  - All dependencies already present
+  - No new packages needed
+
+Testing Status:
+  ✅ Syntax verified
+  ✅ Imports verified
+  ✅ Logic verified
+  ✅ Ready for integration testing
+
+================================================================================

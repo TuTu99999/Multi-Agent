@@ -1,0 +1,45 @@
+{
+  "osmedeus": {
+    "status": "error",
+    "elapsed_time": 0.26694631576538086,
+    "stdout": "unknown flag: --json\n",
+    "stderr": "Error: unknown flag: --json\nUsage:\n  osmedeus scan [flags]\n\nFlags:\n  -h, --help   help for scan\n\nGlobal Flags:\n  -b, --backup                 Backup the result after the scan is done\n      --baseFolder string      Base Folder which is store data, binaries and workflows (default \"~/osmedeus-base/\")\n      --bin                    Update binaries too\n      --block-size int         Size limit for code block tags to before it's automatic truncation (default 10000)\n      --chunk                  Enable chunk mode\n  -P, --chunk-parts int        Number of chunks file to split (default: equal with concurrency)\n      --chunkFolder string     Temp Folder to store chunk inputs (default \"/tmp/chunk-inputs/\")\n  -c, --concurrency int        Concurrency level (recommend to keep it as 1 on machine has RAM smaller than 2GB) (default 1)\n      --configFile string      Main configurations file (default \"~/.osmedeus/config.yaml\")\n      --dataFolder string      Data folder which is store wordlists, payloads, etc (default \"~/osmedeus-base/data\")\n      --debug                  Enable Debug output\n      --des                    Enable Dedicated Storages\n      --dry-run                Dry run mode to check the flow without executing anything\n  -x, --exclude strings        Exclude module name (Multiple -x flags are accepted)\n  -f, --flow string            Flow name for running (default: general) (default \"general\")\n  -J, --format-input           Enable special input format\n      --from-remote            Invocation from a remote machine\n  -g, --git                    Use custom Git repo\n      --hh                     Show full help message\n      --log string             Log File (default will store in '/tmp/osm-log/')\n  -m, --module strings         Target to running\n      --nb                     No banner\n      --nn                     No notification\n      --no-cdn                 Disable CDN feature\n  -C, --no-clean               No clean junk output\n  -N, --no-git                 No git storage\n      --no-postrun             Disable post run scripts\n      --no-prerun              Disable pre run scripts\n      --nu                     Disable Update options\n      --nv                     Disable Validate Input\n  -p, --params strings         Custom params -p='foo=bar' (Multiple -p flags are accepted)\n      --params-file string     Custom file params --params-file=params.yaml\n      --poll-timee int         Number of seconds to sleep before do next sync check (default 100)\n      --provider string        Provider config file (default will get from 'cloud/provider.yaml')\n  -q, --quite                  Show only essential information\n      --rebuild                Forced to rebuild the images event though the version didn't change\n      --region string          Override Region of cloud provider (default will get from 'cloud/provider.yaml')\n  -R, --resume                 Enable Resume mode to skip modules that have already been finished\n      --rootFolder string      The main folder where all configurations are stored (default \"~/.osmedeus/\")\n  -s, --sid string             Scan ID to continue the scan without create new scan record\n      --size string            Override Size of cloud provider (default will get from 'cloud/provider.yaml')\n      --suffix string          Suffix string for file converted (default: randomly)\n      --sync                   Enable Sync Check before doing git push\n      --sync-timee int         Number of times to check before force push (default 15)\n      --tactic string          Choosing the tactic for running workflow from [default aggressive gently] (default \"default\")\n  -t, --target strings         The target you want to run/execute\n  -T, --targets string         List of target as a file\n  -B, --threads-hold int       Threads hold for each module (default: number of CPUs)\n      --timeout string         Global timeout for each step (e.g: 60s, 30m, 2h)\n      --token string           Override token of cloud provider (default will get from 'cloud/provider.yaml')\n      --token-file string      File contains list token of cloud providers\n      --update                 Enable auto update\n      --update-folder string   Folder to clone the update folder (default \"/tmp/osm-update\")\n      --update-vuln            Enable auto update vulnerability database\n  -v, --verbose                Enable verbose output\n      --wfFolder string        Custom Workflow folder (default will get from '$HOME/osmedeus-base/workflow')\n  -w, --workspace string       Name of workspace (default is same as target)\n  -W, --wsFolder string        The main data folder within the workspaces where all scan results are stored (default \"~/workspaces-osmedeus\")\n      --ww                     Check for wildcard target\n\n",
+    "return_code": 1
+  },
+  "zap": {
+    "status": "error",
+    "error": "[Errno 2] No such file or directory: 'zaproxy'",
+    "elapsed_time": 0.0010898113250732422
+  },
+  "metrics": {
+    "timestamp": "2026-04-21T16:14:30.781812",
+    "target": "https://localhost:8443/benchmark/",
+    "osmedeus_response_time": 0.26694631576538086,
+    "zap_response_time": 0.0010898113250732422,
+    "faster_tool": "zap",
+    "time_difference": 0.2658565044403076,
+    "speed_ratio": 244.9472763071538
+  },
+  "accuracy": {
+    "osmedeus": {
+      "true_positive": 0,
+      "false_positive": 0,
+      "false_negative": 1,
+      "precision": 0,
+      "recall": 0.0,
+      "f1_score": 0,
+      "total_found": 0,
+      "total_expected": 1
+    },
+    "zap": {
+      "true_positive": 0,
+      "false_positive": 0,
+      "false_negative": 1,
+      "precision": 0,
+      "recall": 0.0,
+      "f1_score": 0,
+      "total_found": 0,
+      "total_expected": 1
+    }
+  }
+}

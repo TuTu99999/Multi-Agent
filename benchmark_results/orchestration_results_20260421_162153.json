@@ -1,0 +1,45 @@
+{
+  "osmedeus": {
+    "status": "completed",
+    "elapsed_time": 0.0430145263671875,
+    "stdout": "[2026-04-21T16:21:53]  ▶▶ Launching Osmedeus Engine v4.7.1 developed by @j3ssiejjj\n\u001b[0;90m[2026-04-21T16:21:53]\u001b[0m \u001b[0;31mERROR\u001b[0m YAML parsing err:  -- #open : no such file or directory \n[2026-04-21T16:21:53]  ▶ Running the routine fast on https://localhost:8443/benchmark/\n[2026-04-21T16:21:53]  ▶ The scan for https://localhost:8443/benchmark/ was completed within 0s\n",
+    "stderr": "",
+    "return_code": 0
+  },
+  "zap": {
+    "status": "error",
+    "error": "[Errno 2] No such file or directory: 'zaproxy'",
+    "elapsed_time": 0.0009055137634277344
+  },
+  "metrics": {
+    "timestamp": "2026-04-21T16:21:53.242303",
+    "target": "https://localhost:8443/benchmark/",
+    "osmedeus_response_time": 0.0430145263671875,
+    "zap_response_time": 0.0009055137634277344,
+    "faster_tool": "zap",
+    "time_difference": 0.042109012603759766,
+    "speed_ratio": 47.5028962611901
+  },
+  "accuracy": {
+    "osmedeus": {
+      "true_positive": 0,
+      "false_positive": 0,
+      "false_negative": 1,
+      "precision": 0,
+      "recall": 0.0,
+      "f1_score": 0,
+      "total_found": 0,
+      "total_expected": 1
+    },
+    "zap": {
+      "true_positive": 0,
+      "false_positive": 0,
+      "false_negative": 1,
+      "precision": 0,
+      "recall": 0.0,
+      "f1_score": 0,
+      "total_found": 0,
+      "total_expected": 1
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "osmedeus": {
+    "status": "completed",
+    "elapsed_time": 0.05515122413635254,
+    "stdout": "[2026-04-21T16:22:44]  ▶▶ Launching Osmedeus Engine v4.7.1 developed by @j3ssiejjj\n\u001b[0;90m[2026-04-21T16:22:44]\u001b[0m \u001b[0;31mERROR\u001b[0m YAML parsing err:  -- #open : no such file or directory \n[2026-04-21T16:22:44]  ▶ Running the routine fast on https://localhost:8443/benchmark/\n[2026-04-21T16:22:44]  ▶ The scan for https://localhost:8443/benchmark/ was completed within 0s\n",
+    "stderr": "",
+    "return_code": 0
+  },
+  "zap": {
+    "status": "completed",
+    "elapsed_time": 25.215625524520874,
+    "stdout": "Found Java version 17.0.18\nAvailable memory: 3868 MB\nUsing JVM args: -Xmx967m\nWriting results to /opt/zaproxy/benchmark_results/zap_report.json\nThe directory of given '-quickout' file is not writable:\n/opt/zaproxy/benchmark_results\n",
+    "stderr": "",
+    "return_code": 0,
+    "output_file": "benchmark_results/zap_report.json"
+  },
+  "metrics": {
+    "timestamp": "2026-04-21T16:23:09.582340",
+    "target": "https://localhost:8443/benchmark/",
+    "osmedeus_response_time": 0.05515122413635254,
+    "zap_response_time": 25.215625524520874,
+    "faster_tool": "osmedeus",
+    "time_difference": 25.16047430038452,
+    "speed_ratio": 457.20880940338316
+  },
+  "accuracy": {
+    "osmedeus": {
+      "true_positive": 0,
+      "false_positive": 0,
+      "false_negative": 1,
+      "precision": 0,
+      "recall": 0.0,
+      "f1_score": 0,
+      "total_found": 0,
+      "total_expected": 1
+    },
+    "zap": {
+      "true_positive": 0,
+      "false_positive": 0,
+      "false_negative": 1,
+      "precision": 0,
+      "recall": 0.0,
+      "f1_score": 0,
+      "total_found": 0,
+      "total_expected": 1
+    }
+  }
+}
